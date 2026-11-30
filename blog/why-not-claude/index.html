@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>为什么不直接用 Claude 官方的小公司插件？</title>
+<meta name="description" content="Claude 官方的小公司插件做得不错；几个人、几个 AI 一起用时，规矩放在哪儿、谁来维护。">
+<style>
+/* Plain style, as on the home page: one serif column, default links, rules instead of boxes. */
+:root {
+  --bg: #FFFFFF; --fg: #000000; --muted: #444444; --rule: #888888;
+  --link: #0000EE; --visited: #551A8B;
+  --serif: Georgia, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "Times New Roman", serif;
+  --mono: Menlo, Consolas, "DejaVu Sans Mono", "Courier New", monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111111; --fg: #E6E6E6; --muted: #AAAAAA; --rule: #666666;
+    --link: #8AB4F8; --visited: #C58AF9; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111111; --fg: #E6E6E6; --muted: #AAAAAA; --rule: #666666;
+  --link: #8AB4F8; --visited: #C58AF9; color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.75 var(--serif); }
+header.site, main, footer.site {
+  max-width: 40em; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+header.site { padding-top: 12px; }
+header.site p { margin: 0 0 4px; }
+footer.site { padding-bottom: 32px; color: var(--muted); font-size: 0.9em; }
+a:link { color: var(--link); }
+a:visited { color: var(--visited); }
+h1 { font-size: 1.7em; line-height: 1.35; margin: 0.6em 0 0.3em; }
+h2 { font-size: 1.25em; line-height: 1.4; margin: 1.8em 0 0.5em; }
+p, ul, ol { margin: 0 0 0.9em; }
+ul, ol { padding-left: 1.6em; }
+li { margin: 0 0 0.35em; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 1.5em 0; }
+.date { color: var(--muted); font-size: 0.9em; margin: 0 0 1.2em; }
+code, pre { font-family: var(--mono); font-size: 0.86em; }
+pre { margin: 0 0 0.9em; overflow-x: auto; font-size: 13px; line-height: 1.45; white-space: pre; }
+.wrap { overflow-x: auto; margin: 0 0 0.9em; }
+table { border-collapse: collapse; font-size: 0.9em; }
+th, td { border: 1px solid var(--rule); padding: 4px 8px; text-align: left; vertical-align: top; }
+blockquote { margin: 0 0 0.9em; padding-left: 1em; border-left: 1px solid var(--rule); color: var(--muted); font-size: 0.9em; }
+</style>
+</head>
+<body>
+<header class="site"><p><a href="../">博客</a></p><hr></header>
+<main>
+<h1>为什么不直接用 Claude 官方的小公司插件？</h1>
+<p class="date">2026-11-29</p>
+<p>你可能会问：Claude 官方就有一整套给小公司用的技能，也有 Trello、Gmail 这些连接器，为什么还要用我们这套方法？</p>
+<p>先说结论：两样不冲突。一个老板自己用、规矩自己几句话说得清的事，用官方那套就够了。几个人、几个 AI 一起用，规矩多、出了错代价大的事，就需要有人把这家公司自己的规矩找出来、写成大家都读得到的文件、做进工具里，再一直维护。后面这件事，是我们在自己的公司里做着的。</p>
+<h2 id="01-官方那套做得不错">01　官方那套，做得不错</h2>
+<p>Anthropic 在 2026 年 5 月发布了 Claude for Small Business，其中有一个装进 Claude 用的插件。我们看的是它 2026 年 11 月的版本（1.35.2）：44 个技能，管财务、销售、营销、运营、招聘；三十多个连接器，Trello、Gmail、QuickBooks、Slack 都在里面。</p>
+<p>它不只是「连上就完」：</p>
+<ul>
+<li>第一次用，它花 15 到 20 分钟带老板走一遍：连上头两个工具，拿真实数据跑一次，问几个关于生意的问题，老板同意后把答案存进 Claude 的记忆里，之后每个技能都会用到；</li>
+<li>有一个技能专门把老板反复做的事，写成一个有名字的新技能，先拿一个已经知道答案的案例测一遍，再分享给团队，也可以定时跑；</li>
+<li>发出、发布、付款、写进你的系统之前，都停下来等老板点头。</li>
+</ul>
+<p>它自己也说，没有哪个技能目录能覆盖每个行业的做法，这些可以由老板自己建。所以问题不是「要不要有公司自己的规矩」，这一点大家都同意；问题是：规矩谁来找、放在哪儿、没人在场的时候靠什么守住。</p>
+<h2 id="02-每次问老板在一个人的时候最好用">02　「每次问老板」，在一个人的时候最好用</h2>
+<p>官方那套最主要的保护，是做要紧的事之前先问老板。老板坐在电脑前、一个人用的时候，这很好。</p>
+<p>可公司里一块 Trello 看板，常常是五六个人、再加几个 AI 一起在动；有的 AI 是半夜定时跑的，没人在场点头。这时候，规矩就得放进工具里。</p>
+<p>我们在用的看板，大多数第一个列表放的就是这块板的规矩：AI 能做什么、不能做什么、哪些事要先问谁。我们的 Trello 技能这样配合这些规矩：</p>
+<ul>
+<li><strong>先读规矩，再动手。</strong> 我们的脚本会检查有没有先读过规矩，没读过就拒绝写入。这道检查有边界：按板检查，是在有人开着对话的时候；半夜的定时任务由它自己的程序先读规矩，脚本这道检查对它松得多。它也只管「先读」，读没读懂、照不照做，还要靠规矩本身和事后的评论记录；</li>
+<li><strong>没有规矩的板，默认只看。</strong> AI 最多留一条评论提醒负责人补上规矩，别的改动要人明确点名才做；</li>
+<li><strong>改动要留说明。</strong> 规矩要求改动后留评论说明，能合并记录的按看板规矩汇总；用的是这个人自己的 Trello 令牌，所以记录里看得出是谁。</li>
+</ul>
+<p>Trello 连接器本身只管连上。官方那套技能会在写入之前先问老板；它不知道的，是你家这块板自己的规矩，除非老板一条条教给它。</p>
+<h2 id="03-邮件也一样能发出去不等于该这么写">03　邮件也一样：能发出去，不等于该这么写</h2>
+<p>发一封邮件，有连接器就能发。难的是：哪些信息能说、哪些不能说，对谁用什么语气，署名怎么写，什么情况下必须先给人看。官方那套也会照老板的口气起草回复，也会记下老板的落款习惯，发出前等老板点头。</p>
+<p>我们多做的一件事，是<strong>把读和发分开</strong>：看公司邮箱的技能，程序里就没有发信这个功能，只能读；发信是另一个工具，由人来发。这样，AI 不能通过这个读信工具发信。要保证它也走不了别的路，还得核对它能用的其他工具和账号权限。</p>
+<p>要说明的是，这道限制是做在工具上的。第 3 篇说过，令牌能做的如果比规矩允许的多，规矩就还没真正落地；所以账号本身的权限也要缩到只够完成任务，这一步要逐个账号核对。</p>
+<h2 id="04-规矩放在哪儿谁来维护">04　规矩放在哪儿，谁来维护</h2>
+<p>官方那套的技能本身也是文件，它也会把公司规矩和老板的修改写进技能或共享文件；入门时收集的公司情况，存进 Claude 的记忆。我们的做法不一样的地方有四处：</p>
+<ol type="1">
+<li><strong>规矩的正本放在公司自己的 Git 仓库（能保留每次修改记录的文件库）里。</strong> 有版本，改动走审核，谁在什么时候改了什么、为什么改，都查得到。几个人、几个 AI 都从这份正本发布和更新；各处用的是哪个版本，要核对。看板上那一份，是从仓库发过去的。写进你仓库里的文件归你。</li>
+<li><strong>技能有一套开发、发布的流程。</strong> 我们用自己的工具 skilldecant：先检查格式，写的时候改了马上能试，写好了带版本号发布，再装到每个人的 AI 里。它管开发和分发，不替你定规矩，也不证明规矩是对的。公司里用它需要商业许可，见第 2 篇。</li>
+<li><strong>不绑在一家的 AI 上，也不绑在一个模型上。</strong> 同一份技能，可以装进 Claude Code，也可以装进 Hermes、OpenClaw 这类开源的 AI 助手。在我们运营的一家公司里，Hermes 上日常跑技能用的就是 GLM。不管用哪个模型，要紧的限制都尽量交给程序检查；换了模型，还要重新测。换 AI 也不是零成本：除了技能文件，还要重新接好工具和账号，再验证一遍。</li>
+<li><strong>有人一直维护。</strong> 公司的做法会变，工具会改版，例外会冒出来。找出规矩、做进工具、发现它失效、再改，这是持续的活，我们把它当作一项服务来做。</li>
+</ol>
+<p>还有一件我们想做、还没做到的事：<strong>拿历史来测</strong>。官方那套在分享前拿一个已知答案的案例测一遍；我们提议拿几个月的真实案例重跑，看 AI 当时会怎么做。这个回测工具我们还没有，见第 3 篇。</p>
+<p>这些事，你们也可以自己做：官方插件能帮你把规矩写成技能，你也可以把它们放进自己的 Git 仓库。我们提供的，是把规矩找出来、做进工具、再一直维护的这份工作。</p>
+<h2 id="05-怎么选">05　怎么选</h2>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>你的情况</th>
+<th>用什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>老板一个人用，坐在电脑前，规矩自己几句话说得清</td>
+<td>官方那套就够了，发出或写入之前它会先问你</td>
+</tr>
+<tr>
+<td>几个人、几个 AI 一起用同一块看板、同一个邮箱</td>
+<td>规矩要写成大家都读得到的文件，有版本，有人审</td>
+</tr>
+<tr>
+<td>没人在场点头，AI 又要写入或发出</td>
+<td>只在事先明确授权的范围内自动做，由工具检查；要人批准的事，没人回应就停下</td>
+</tr>
+<tr>
+<td>想以后换 AI、换模型</td>
+<td>技能和规矩放在自己手里，不依赖哪一家 AI 的记忆</td>
+</tr>
+</tbody>
+</table></div>
+<p>能用连接器的地方，照样可以用。我们做的，是连接器上面那一层：你们公司自己的规矩。</p>
+<h2 id="06-更多了解">06　更多了解</h2>
+<ul>
+<li>第 2 篇《一桶技能，倒进每一个 AI：skilldecant》讲技能怎么开发、发布、装进不同的 AI；</li>
+<li>第 3 篇《找缝、补缝、守缝》讲怎么把一家公司的规矩找出来、补上、守住。</li>
+</ul>
+<p>上面的例子都来自我们自己运营的公司，还没有用在外面的客户那里；生产环境里的准确率和省下的时间，我们也还没量过。如果你的公司也有几块好几个人在动的看板、几个大家都在用的邮箱，想找人一起把规矩理清楚，写信给 <a href="mailto:ccheng@ccheng.us">ccheng@ccheng.us</a></p>
+<blockquote>
+<p>Claude 是 Anthropic 的商标；Trello、Gmail、QuickBooks、Slack、GitHub、Hermes、OpenClaw、GLM 和文中提到的其他产品名称归各自所有者。我们与它们都没有隶属关系。</p>
+</blockquote>
+
+</main>
+<footer class="site"><hr><p>Damaris X</p></footer>
+</body>
+</html>
